@@ -1173,19 +1173,6 @@ def filter_log_everything(session=None):
     return
 
 
-def wb_audit_filters(session=None):
-    import mysqlsh
-    shell = mysqlsh.globals.shell
-    session = fetch_session(session)
-    if session is None:
-        return
-
-    filt_name = name_filter(session)
-    filter_doc = build_filter_from_classes([build_workbench_connection_class()])
-    install_audit_filter(session, shell, filt_name, filter_doc)
-    return
-
-
 def filter_log_connections_only(session=None):
     import mysqlsh
     shell = mysqlsh.globals.shell
